@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estudos e Missões da NASA</title>
+    
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #0b0d17;
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            /* Fundo simulando o espaço */
+            background-image: radial-gradient(circle at top right, #1a2a6c, #112b3c, #0b0d17);
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 2.5rem;
+            border-radius: 15px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            max-width: 600px;
+            text-align: center;
+            margin: 20px;
+        }
+
+        h1 {
+            color: #4da8da;
+            margin-bottom: 0.5rem;
+            font-size: 1.8rem;
+        }
+
+        .nasa-logo {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #fc3d21; /* Vermelho característico da NASA */
+            letter-spacing: 3px;
+            margin-bottom: 1rem;
+        }
+
+        #study-title {
+            font-size: 1.5rem;
+            margin: 1.5rem 0 1rem;
+            color: #e0e0e0;
+            font-weight: bold;
+            transition: opacity 0.4s ease;
+        }
+
+        #study-desc {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #b0c4de;
+            min-height: 120px;
+            transition: opacity 0.4s ease;
+        }
+
+        button {
+            background-color: #0056b3;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 1.5rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        button:hover {
+            background-color: #007bff;
+            box-shadow: 0 0 20px rgba(0, 123, 255, 0.6);
+            transform: translateY(-3px);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="nasa-logo">NASA</div>
+        <h1>Exploração e Estudos Espaciais</h1>
+        <p>Descubra algumas das missões e pesquisas mais fascinantes da agência espacial.</p>
+        
+        <div id="study-title">Clique no botão abaixo!</div>
+        <div id="study-desc">Para carregar um estudo ou missão histórica da NASA.</div>
+        
+        <button onclick="gerarEstudo()">Descobrir Missão 🚀</button>
+    </div>
+
+    <script>
+        // Banco de dados simulado com estudos da NASA
+        const estudosNasa = [
+            {
+                titulo: "Telescópio Espacial James Webb (JWST)",
+                descricao: "Lançado em 2021, é o principal observatório de ciência espacial do mundo. Ele estuda todas as fases da história do nosso Universo, desde os primeiros brilhos luminosos após o Big Bang, até a formação de sistemas solares capazes de suportar vida."
+            },
+            {
+                titulo: "Programa Artemis",
+                descricao: "O programa Artemis tem como objetivo retornar humanos à Lua e estabelecer uma presença sustentável por lá. Tudo isso servirá de base e teste para o próximo grande salto da humanidade: enviar os primeiros astronautas a Marte."
+            },
+            {
+                titulo: "Rover Perseverance (Marte)",
+                descricao: "Explorando a cratera Jezero em Marte, seu principal objetivo é astrobiológico: procurar sinais de vida microbiana antiga. O rover também coleta e armazena amostras de rochas para futuras missões trazerem de volta à Terra."
+            },
+            {
+                titulo: "Estudo de Gêmeos (Twins Study)",
+                descricao: "A NASA comparou os irmãos gêmeos astronautas Scott e Mark Kelly. Enquanto Scott passou quase um ano na Estação Espacial, Mark ficou na Terra. O estudo revelou como o voo espacial de longa duração altera o corpo humano e a genética."
+            },
+            {
+                titulo: "Sonda Solar Parker",
+                descricao: "Lançada para 'tocar o Sol', esta sonda viaja pela atmosfera solar (a coroa) para entender como a energia e o calor se movem por lá. É o objeto construído pelo homem que mais se aproximou da nossa estrela em toda a história."
+            }
+        ];
+
+        // Função que é ativada ao clicar no botão
+        function gerarEstudo() {
+            // Escolhe um número aleatório baseado na quantidade de estudos
+            const indiceAleatorio = Math.floor(Math.random() * estudosNasa.length);
+            const estudoEscolhido = estudosNasa[indiceAleatorio];
+            
+            // Pega os elementos HTML para alterar o texto
+            const tituloElemento = document.getElementById('study-title');
+            const descElemento = document.getElementById('study-desc');
+            
+            // Efeito de piscar (fade out)
+            tituloElemento.style.opacity = 0;
+            descElemento.style.opacity = 0;
+            
+            // Espera 400ms (tempo do fade out) para trocar o texto e mostrar de novo (fade in)
+            setTimeout(() => {
+                tituloElemento.textContent = estudoEscolhido.titulo;
+                descElemento.textContent = estudoEscolhido.descricao;
+                
+                tituloElemento.style.opacity = 1;
+                descElemento.style.opacity = 1;
+            }, 400);
+        }
+    </script>
+</body>
+</html>
