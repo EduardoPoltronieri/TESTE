@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyHelp Premium</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', system_ui, sans-serif;
+        }
+        
+        .hero-bg {
+            background: linear-gradient(135deg, #4f46e5 0%, #10b981 100%);
+        }
+        
+        .card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+        }
+        
+        .nav-link {
+            position: relative;
+        }
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #4f46e5;
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover:after, .nav-link.active:after {
+            width: 100%;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 dark:bg-gray-950">
+
+    <!-- TELA INICIAL (Login) -->
+    <div id="login-screen" class="min-h-screen hero-bg flex items-center justify-center p-6">
+        <div class="max-w-md w-full">
+            <div class="bg-white dark:bg-gray-900 rounded-3xl shadow-2xl p-10 text-center">
+                <div class="flex justify-center mb-6">
+                    <div class="w-24 h-24 bg-white rounded-3xl flex items-center justify-center shadow-lg">
+                        📚
+                    </div>
+                </div>
+                
+                <h1 class="text-5xl font-bold text-gray-900 dark:text-white">StudyHelp</h1>
+                <p class="text-emerald-600 font-medium text-2xl mt-1">Premium</p>
+                <p class="mt-6 text-gray-600 dark:text-gray-400 text-lg">
+                    Sua produtividade estudantil em outro nível
+                </p>
+
+                <div class="mt-12 space-y-4">
+                    <button onclick="simularLogin()" 
+                            class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-5 rounded-2xl text-xl flex items-center justify-center gap-3 shadow-lg">
+                        <i class="fas fa-sign-in-alt"></i>
+                        Entrar na minha conta
+                    </button>
+
+                    <button onclick="simularCadastro()" 
+                            class="w-full bg-transparent border-2 border-white text-white hover:bg-white hover:text-indigo-600 font-semibold py-5 rounded-2xl text-xl flex items-center justify-center gap-3">
+                        <i class="fas fa-user-plus"></i>
+                        Criar conta Premium
+                    </button>
+                </div>
+
+                <div class="mt-8 text-sm text-white/70">
+                    ou continue com
+                </div>
+
+                <div class="grid grid-cols-2 gap-4 mt-6">
+                    <button onclick="simularLogin()" 
+                            class="flex items-center justify-center gap-3 py-4 bg-white/10 hover:bg-white/20 rounded-2xl text-white">
+                        <i class="fab fa-google"></i>
+                        Google
+                    </button>
+                    <button onclick="simularLogin()" 
+                            class="flex items-center justify-center gap-3 py-4 bg-white/10 hover:bg-white/20 rounded-2xl text-white">
+                        <i class="fab fa-apple"></i>
+                        Apple
+                    </button>
+                </div>
+            </div>
+
+            <!-- Rodapé com seu nome -->
+            <div class="text-center mt-8 text-white/60 text-xs">
+                Criado e desenvolvido por <span class="font-medium">Eduardo Poltronieri</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- APLICAÇÃO PRINCIPAL -->
+    <div id="app-screen" class="hidden min-h-screen flex flex-col">
+        
+        <!-- Navbar -->
+        <nav class="bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-800 px-8 py-5 flex items-center justify-between sticky top-0 z-50">
+            <div class="flex items-center gap-10">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-gradient-to-br from-indigo-500 to-emerald-500 rounded-2xl flex items-center justify-center text-3xl text-white">📚</div>
+                    <span class="font-bold text-3xl">StudyHelp</span>
+                    <span class="text-xs font-medium bg-emerald-100 text-emerald-700 px-3 py-1 rounded-full">Premium</span>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-8">
+                <div class="relative w-96">
+                    <input type="text" id="search-input" placeholder="Procure por uma disciplina..." 
+                           class="w-full bg-gray-100 dark:bg-gray-800 pl-12 py-3 rounded-3xl focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    <i class="fas fa-search absolute left-5 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                </div>
+
+                <div class="flex items-center gap-3 cursor-pointer" onclick="logout()">
+                    <div class="text-right">
+                        <p class="font-semibold">Eduardo Poltronieri</p>
+                        <p class="text-xs text-emerald-600">Nível 12 • Estudante</p>
+                    </div>
+                    <div class="w-10 h-10 bg-gradient-to-br from-indigo-500 to-emerald-500 rounded-2xl flex items-center justify-center text-2xl text-white">👨‍🎓</div>
+                </div>
+            </div>
+        </nav>
+
+        <div class="flex flex-1 overflow-hidden">
+            
+            <!-- Sidebar -->
+            <div class="w-72 bg-white dark:bg-gray-900 border-r border-gray-200 dark:border-gray-800 p-6 flex flex-col">
+                <nav class="space-y-2 flex-1">
+                    <a onclick="setView(0)" class="nav-link flex items-center gap-3 px-5 py-4 rounded-2xl hover:bg-gray-100 dark:hover:bg-gray-800 font-medium cursor-pointer active" id="nav-0">
+                        <i class="fas fa-home"></i> Dashboard
+                    </a>
+                    <a onclick="setView(1)" class="nav-link flex items-center gap-3 px-5 py-4 rounded-2xl hover:bg-gray-100 dark:hover:bg-gray-800 font-medium cursor-pointer" id="nav-1">
+                        <i class="fas fa-book"></i> Disciplinas
+                    </a>
+                    <a onclick="setView(2)" class="nav-link flex items-center gap-3 px-5 py-4 rounded-2xl hover:bg-gray-100 dark:hover:bg-gray-800 font-medium cursor-pointer" id="nav-2">
+                        <i class="fas fa-tasks"></i> Tarefas
+                    </a>
+                    <a onclick="setView(3)" class="nav-link flex items-center gap-3 px-5 py-4 rounded-2xl hover:bg-gray-100 dark:hover:bg-gray-800 font-medium cursor-pointer" id="nav-3">
+                        <i class="fas fa-chart-bar"></i> Progresso
+                    </a>
+                </nav>
+
+                <!-- Rodapé -->
+                <div class="mt-auto pt-8 text-center text-xs text-gray-400 dark:text-gray-600">
+                    Criado e desenvolvido por<br>
+                    <span class="font-semibold text-gray-500 dark:text-gray-400">Eduardo Poltronieri</span>
+                </div>
+            </div>
+
+            <!-- Conteúdo Principal -->
+            <div class="flex-1 p-8 overflow-auto" id="main-content">
+
+                <!-- Dashboard -->
+                <div id="view-0">
+                    <h1 class="text-4xl font-bold">Bom dia, Eduardo! 👋</h1>
+                    <p class="text-gray-500 mt-2">Aqui estão suas tarefas de hoje • 12 de abril de 2026</p>
+                    
+                    <div class="mt-10 text-center py-20 bg-white dark:bg-gray-900 rounded-3xl">
+                        <p class="text-2xl text-gray-400">Dashboard em desenvolvimento...</p>
+                        <p class="text-gray-500 mt-4">Em breve você verá suas tarefas e streak aqui.</p>
+                    </div>
+                </div>
+
+                <!-- Disciplinas -->
+                <div id="view-1" class="hidden">
+                    <h1 class="text-3xl font-bold mb-8">Disciplinas</h1>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <div onclick="alert('Abrindo: A Arte de Aprender')" class="card bg-white dark:bg-gray-900 rounded-3xl overflow-hidden cursor-pointer">
+                            <img src="https://picsum.photos/id/1015/600/280" class="w-full h-44 object-cover">
+                            <div class="p-6">
+                                <h3 class="font-semibold text-lg">A Arte de Aprender</h3>
+                                <p class="text-sm text-gray-500">Técnicas avançadas de estudo</p>
+                            </div>
+                        </div>
+                        <div onclick="alert('Abrindo: Biologia ENEM')" class="card bg-white dark:bg-gray-900 rounded-3xl overflow-hidden cursor-pointer">
+                            <img src="https://picsum.photos/id/1016/600/280" class="w-full h-44 object-cover">
+                            <div class="p-6">
+                                <h3 class="font-semibold text-lg">Biologia: ENEM</h3>
+                                <p class="text-sm text-gray-500">Ecologia e Evolução</p>
+                            </div>
+                        </div>
+                        <div onclick="alert('Abrindo: Ciências 5º Ano')" class="card bg-white dark:bg-gray-900 rounded-3xl overflow-hidden cursor-pointer">
+                            <img src="https://picsum.photos/id/1018/600/280" class="w-full h-44 object-cover">
+                            <div class="p-6">
+                                <h3 class="font-semibold text-lg">Ciências: 5º Ano</h3>
+                                <p class="text-sm text-gray-500">Sistema Solar e Energia</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tarefas -->
+                <div id="view-2" class="hidden">
+                    <h1 class="text-3xl font-bold mb-6">Minhas Tarefas</h1>
+                    <div class="bg-white dark:bg-gray-900 rounded-3xl p-8 text-center">
+                        <p class="text-xl text-gray-400">Funcionalidade de tarefas em breve...</p>
+                    </div>
+                </div>
+
+                <!-- Progresso -->
+                <div id="view-3" class="hidden">
+                    <h1 class="text-3xl font-bold mb-6">Meu Progresso</h1>
+                    <div class="bg-white dark:bg-gray-900 rounded-3xl p-8 text-center">
+                        <p class="text-xl text-gray-400">Gráficos de progresso em breve...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ==================== FUNÇÕES DE NAVEGAÇÃO ====================
+        function simularLogin() {
+            document.getElementById('login-screen').classList.add('hidden');
+            document.getElementById('app-screen').classList.remove('hidden');
+            setView(0); // abre no Dashboard
+        }
+
+        function simularCadastro() {
+            alert("🎉 Conta Premium criada com sucesso!\nBem-vindo ao StudyHelp!");
+            simularLogin();
+        }
+
+        function logout() {
+            if (confirm("Deseja realmente sair?")) {
+                location.reload();
+            }
+        }
+
+        function setView(view) {
+            // Remove active de todos
+            document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('active'));
+            // Ativa o selecionado
+            document.getElementById(`nav-${view}`).classList.add('active');
+            
+            // Esconde todas as views
+            document.querySelectorAll('#main-content > div').forEach(div => {
+                div.classList.add('hidden');
+            });
+            // Mostra a view desejada
+            document.getElementById(`view-${view}`).classList.remove('hidden');
+        }
+
+        // Inicializa o Tailwind
+        function initTailwind() {
+            tailwind.config = {
+                darkMode: 'class',
+            };
+        }
+
+        // Inicia a aplicação
+        window.onload = initTailwind;
+    </script>
+</body>
+</html>
